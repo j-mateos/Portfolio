@@ -13,11 +13,11 @@ vi.mock('@/context/ThemeContext', async (importOriginal) => {
     const actual = await importOriginal()
     return {
         ...actual,
-        useTheme: () => [
-            mockSelectedMode === 'system' ? 'dark' : mockSelectedMode,
-            mockSetMode,
-            mockSelectedMode,
-        ],
+        useTheme: () => ({
+            currentMode: mockSelectedMode === 'system' ? 'dark' : mockSelectedMode,
+            setMode: mockSetMode,
+            selectedMode: mockSelectedMode,
+        }),
     }
 })
 

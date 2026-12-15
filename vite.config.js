@@ -11,6 +11,7 @@ export default defineConfig({
     resolve: {
         alias: {
             '@': path.resolve(__dirname, './src'),
+            personalInfo: path.resolve(__dirname, './src/personalInfo.js'),
         },
     },
     test: {
