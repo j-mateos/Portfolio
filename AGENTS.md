@@ -32,7 +32,8 @@ Refer to the `README.md` file for the canonical and up-to-date description of th
     - **Do NOT** reintroduce Docker-related files or configurations.
     - Maintain the existing CI/CD pipeline configuration (SAST/DAST).
     - **Package.json Rules**: Do not use the `^` symbol for dependencies. Use exact versions.
-    - **GitHub Actions Versions**: Always check and update versions of GitHub Actions used in pipelines (e.g., `actions/checkout@v7`, `github/codeql-action/@v4.x`).
+    - **GitHub Actions Versions**: Always check and update versions of GitHub Actions used in pipelines when a newer stable version is available. Use `simonw/actions-latest` reference for latest compatible versions.
+    - **Pipeline Dependencies**: Ensure all dependencies listed in GitHub Actions workflows (`pnpm`, Node.js, tools) are updated to latest minor versions.
     - **Maintenance Lifecycle**: Always check both project dependencies and pipeline configurations (including GitHub Actions versions). Upon completing any assigned task, agents must execute the following maintenance flow:
         1. `bun run deps-update`
         2. `bun run fix`
