@@ -7,7 +7,7 @@ const svgs = import.meta.glob('../../../assets/icons/*.svg', {
 const iconVariants = ['aws', 'bash', 'mysql', 'react']
 
 export function TechBadge({text, svgName, svgSize = 45}) {
-    const [mode] = useTheme()
+    const {currentMode: mode} = useTheme()
     const finalName = iconVariants.includes(svgName) ? `${svgName}_${mode}` : `${svgName}`
     const src = svgs[`../../../assets/icons/${finalName}.svg`]
 
