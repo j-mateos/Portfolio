@@ -1,5 +1,6 @@
 import {useTranslation} from 'react-i18next'
 import image from '@/assets/images/personal.webp'
+import {personalInfo} from '@/personalInfo'
 import {Subtitle} from '@/components/ui/Subtitle/Subtitle'
 import {TechBadge} from '@/components/ui/TechBadge/TechBadge'
 import {TechSection} from '@/components/ui/TechSection/TechSection'
@@ -42,18 +43,18 @@ export function Content() {
                         <AnimatedButton
                             text={t('presentation.emailBtn')}
                             backgroundText={t('presentation.emailBackgroundText')}
-                            copyToClipboard="jm.matperez@gmail.com"
+                            copyToClipboard={personalInfo.email}
                             svgName="email"
                             svgSize={17}
                         />
                         <LinkButton
                             text="LinkedIn"
-                            url="https://www.linkedin.com/in/jmateosperez/"
+                            url={personalInfo.socialLinks.linkedin}
                             svgName="linkedIn"
                         />
                         <LinkButton
                             text="GitHub"
-                            url="https://github.com/j-mateos"
+                            url={personalInfo.socialLinks.github}
                             svgName="gitHub"
                         />
                     </div>
