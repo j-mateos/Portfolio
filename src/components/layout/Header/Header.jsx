@@ -19,7 +19,7 @@ export function Header() {
     const {t, i18n} = useTranslation()
 
     // Variables and state for theme modes
-    const [, setMode, selectedMode] = useTheme()
+    const {setMode, selectedMode} = useTheme()
     const [showModes, setShowModes] = useState(false)
     const modesRef = useRef(null)
     const modes = [

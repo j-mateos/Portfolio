@@ -12,7 +12,11 @@ const getSavedMode = () => {
     return VALID_MODES.includes(saved) ? saved : 'system'
 }
 
-const ThemeContext = createContext(['dark', () => {}, 'dark'])
+const ThemeContext = createContext({
+    currentMode: 'dark',
+    setMode: () => {},
+    selectedMode: 'dark',
+})
 
 export function ThemeProvider({children}) {
     const [selectedMode, setSelectedMode] = useState(getSavedMode)
@@ -41,9 +45,9 @@ export function ThemeProvider({children}) {
         localStorage.setItem(STORAGE_KEY, mode)
     }
 
-    // Return [currentMode, setMode, selectedMode]
+    // Return {currentMode, setMode, selectedMode}
     return (
-        <ThemeContext.Provider value={[currentMode, setMode, selectedMode]}>
+        <ThemeContext.Provider value={{currentMode, setMode, selectedMode}}>
             {children}
         </ThemeContext.Provider>
     )
