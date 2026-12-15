@@ -1,4 +1,4 @@
-import {useTranslation} from 'react-i18next'
+import {useTranslation, Trans} from 'react-i18next'
 import image from '@/assets/images/personal.webp'
 import {personalInfo} from '@/personalInfo'
 import {Subtitle} from '@/components/ui/Subtitle/Subtitle'
@@ -29,15 +29,9 @@ export function Content() {
                         {t('presentation.greeting')}
                     </h1>
                     <p className="mb-8 w-93.5 [&>strong]:font-medium [&>strong]:text-(--bold-color)">
-                        {t('presentation.p1.part1')}&nbsp;
-                        <strong>{t('presentation.p1.bold1')}</strong>&nbsp;
-                        {t('presentation.p1.part2')}
+                        <Trans i18nKey="presentation.p1" components={{strong: <strong />}} />
                         <br />
-                        {t('presentation.p2.part1')}&nbsp;
-                        <strong>{t('presentation.p2.bold1')}</strong>&nbsp;
-                        {t('presentation.p2.part2')}&nbsp;
-                        <strong>{t('presentation.p2.bold2')}</strong>
-                        {t('presentation.p2.part3')}
+                        <Trans i18nKey="presentation.p2" components={{strong: <strong />}} />
                     </p>
                     <div className="flex gap-4">
                         <AnimatedButton
@@ -69,21 +63,21 @@ export function Content() {
                         company={t('experience.job1.company')}
                         startDate={t('experience.job1.startDate')}
                         endDate={t('experience.job1.endDate')}
-                        description={[t('experience.job1.desc1')]}
+                        description={[t('experience.job1.description')]}
                     />
                     <ExperienceItem
                         title={t('experience.job2.title')}
                         company={t('experience.job2.company')}
                         startDate={t('experience.job2.startDate')}
                         endDate={t('experience.job2.endDate')}
-                        description={[t('experience.job2.desc1'), t('experience.job2.desc2')]}
+                        description={[t('experience.job2.description')]}
                     />
                     <ExperienceItem
                         title={t('experience.job3.title')}
                         company={t('experience.job3.company')}
                         startDate={t('experience.job3.startDate')}
                         endDate={t('experience.job3.endDate')}
-                        description={[t('experience.job3.desc1'), t('experience.job3.desc2')]}
+                        description={[t('experience.job3.description')]}
                     />
                 </ol>
             </section>
@@ -91,12 +85,7 @@ export function Content() {
             <section id="technologies">
                 <Subtitle text={t('technologies.title')} svgName="technologies" />
                 <p className="mb-10 max-tablet:text-center wide:text-center [&>strong]:font-medium [&>strong]:text-(--bold-color)">
-                    {t('technologies.p1.part1')}&nbsp;
-                    <strong>{t('technologies.p1.bold1')}</strong>&nbsp;
-                    {t('technologies.p1.part2')}&nbsp;
-                    {t('technologies.p2.part1')}&nbsp;
-                    <strong>{t('technologies.p2.bold1')}</strong>&nbsp;
-                    {t('technologies.p2.part2')}
+                    <Trans i18nKey="technologies.p" components={{strong: <strong />}} />
                 </p>
                 <div className="grid w-full grid-cols-2 gap-6 max-desktop:grid-cols-1">
                     <TechSection title={t('technologies.frontend')}>
@@ -137,22 +126,10 @@ export function Content() {
                 <Subtitle text={t('aboutMe.title')} svgName="aboutMe" />
                 <div className="[&>p:first-child]:mb-6 [&>p>strong]:font-normal [&>p>strong]:text-(--bold-color)">
                     <p>
-                        {t('aboutMe.p1.part1')}&nbsp;
-                        <strong>{t('aboutMe.p1.bold1')}</strong>
-                        {t('aboutMe.p1.part2')}&nbsp;
-                        <strong>{t('aboutMe.p1.bold2')}</strong>
-                        {t('aboutMe.p1.part3')}&nbsp;
-                        <strong>{t('aboutMe.p1.bold3')}</strong>
-                        {t('aboutMe.p1.part4')}&nbsp;
-                        <strong>{t('aboutMe.p1.bold4')}</strong>&nbsp;
-                        {t('aboutMe.p1.part5')}
+                        <Trans i18nKey="aboutMe.p1" components={{strong: <strong />}} />
                     </p>
                     <p>
-                        {t('aboutMe.p2.part1')}&nbsp;
-                        <strong>{t('aboutMe.p2.bold1')}</strong>
-                        {t('aboutMe.p2.part2')}&nbsp;
-                        <strong>{t('aboutMe.p2.bold2')}</strong>
-                        {t('aboutMe.p2.part3')}
+                        <Trans i18nKey="aboutMe.p2" components={{strong: <strong />}} />
                     </p>
                 </div>
             </section>
